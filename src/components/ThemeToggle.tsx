@@ -1,68 +1,65 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme | null>(null);
-  const [mounted, setMounted] = useState(false);
+const DARK_QUERY = '(prefers-color-scheme: dark)';
 
-  // Get current system theme from CSS media query
-  const getSystemTheme = (): Theme => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return 'dark';
+// Notified when the user toggles: sessionStorage fires no event in its own tab
+const toggleListeners = new Set<() => void>();
+
+// Get current system theme from CSS media query
+const getSystemTheme = (): Theme =>
+  window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
+
+// Theme the user toggled in THIS session only (sessionStorage), if any
+const getSessionTheme = (): Theme | null => {
+  const sessionTheme = sessionStorage.getItem('theme');
+  return sessionTheme === 'light' || sessionTheme === 'dark' ? sessionTheme : null;
+};
+
+// A session override wins; otherwise follow the system theme
+const getTheme = (): Theme => getSessionTheme() ?? getSystemTheme();
+
+// No theme on the server: the toggle renders only after hydration
+const getServerTheme = (): Theme | null => null;
+
+const subscribe = (onChange: () => void) => {
+  // Listen for system theme changes
+  const mediaQuery = window.matchMedia(DARK_QUERY);
+  mediaQuery.addEventListener('change', onChange);
+  toggleListeners.add(onChange);
+  return () => {
+    mediaQuery.removeEventListener('change', onChange);
+    toggleListeners.delete(onChange);
   };
+};
+
+export default function ThemeToggle() {
+  const theme = useSyncExternalStore<Theme | null>(subscribe, getTheme, getServerTheme);
 
   useEffect(() => {
-    setMounted(true);
-
-    // Check if user toggled theme in THIS session only (sessionStorage)
-    const sessionTheme = sessionStorage.getItem('theme');
-
-    if (sessionTheme === 'light' || sessionTheme === 'dark') {
+    const sessionTheme = getSessionTheme();
+    if (sessionTheme) {
       // User toggled theme in this session, apply it
-      setTheme(sessionTheme);
       document.documentElement.setAttribute('data-theme', sessionTheme);
     } else {
       // No session override: let CSS handle it via prefers-color-scheme
-      // Just sync React state with system theme for the toggle icon
-      const systemTheme = getSystemTheme();
-      setTheme(systemTheme);
-      // Ensure no data-theme attribute - let CSS media query handle it
       document.documentElement.removeAttribute('data-theme');
     }
-
-    // Listen for system theme changes
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e: MediaQueryListEvent) => {
-      // Only update if user hasn't manually toggled in this session
-      const sessionOverride = sessionStorage.getItem('theme');
-      if (!sessionOverride) {
-        const newTheme: Theme = e.matches ? 'dark' : 'light';
-        setTheme(newTheme);
-        // Remove data-theme to let CSS handle it
-        document.documentElement.removeAttribute('data-theme');
-      }
-    };
-
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+  }, [theme]);
 
   const toggleTheme = () => {
-    const currentTheme = theme || getSystemTheme();
-    const newTheme: Theme = currentTheme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
+    const newTheme: Theme = getTheme() === 'dark' ? 'light' : 'dark';
     // Save to sessionStorage (only persists for this browser session/tab)
     sessionStorage.setItem('theme', newTheme);
     // Apply via data-theme attribute for manual override
     document.documentElement.setAttribute('data-theme', newTheme);
+    toggleListeners.forEach((notify) => notify());
   };
 
-  if (!mounted || theme === null) return null;
+  if (theme === null) return null;
 
   return (
     <button
