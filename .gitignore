@@ -40,6 +40,3 @@ Thumbs.db
 
 # Playwright MCP screenshots
 .playwright-mcp/
-
-# Package Lock
-/package-lock.json
