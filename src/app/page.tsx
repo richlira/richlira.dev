@@ -24,7 +24,7 @@ export default function Home() {
               Rich Lira
             </h1>
             <p className="text-[16px] font-light max-[600px]:text-[14px] max-[319px]:text-[12px] mt-3 mb-6 opacity-70">
-              Full-Stack AI Engineer
+              AI Engineer
               <br />
               Claude Community Ambassador
             </p>

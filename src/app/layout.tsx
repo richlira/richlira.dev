@@ -9,8 +9,8 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 config.autoAddCss = false;
 
 export const metadata: Metadata = {
-  title: 'Rich Lira, Full-Stack AI Engineer',
-  description: 'My name is Rich. I am a Full-Stack AI Engineer.',
+  title: 'Rich Lira, AI Engineer',
+  description: 'My name is Rich. I am an AI Engineer.',
   icons: {
     icon: [
       { url: '/favicon/favicon.ico', sizes: 'any' },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     url: 'https://www.richlira.dev',
     type: 'profile',
     title: 'Rich Lira',
-    description: 'Full-Stack AI Engineer',
+    description: 'AI Engineer',
     images: [
       {
         url: 'https://richlira.dev/rich.jpg',
