@@ -12,7 +12,7 @@ export default function Home() {
             <div className="profile-photo-container">
               <Image
                 src="/rich.jpg"
-                alt="Rich Lira"
+                alt="Rich"
                 width={120}
                 height={120}
                 className="profile-photo"
@@ -21,12 +21,10 @@ export default function Home() {
             </div>
 
             <h1 className="text-[56px] leading-[1.1] max-[600px]:text-[42px] max-[319px]:text-[32px]">
-              Rich Lira
+              Rich
             </h1>
             <p className="text-[16px] font-light max-[600px]:text-[14px] max-[319px]:text-[12px] mt-3 mb-6 opacity-70">
-              AI Engineer
-              <br />
-              Claude Community Ambassador
+              AI | Claude Ambassador
             </p>
             <hr className="glass-divider" />
           </header>

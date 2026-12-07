@@ -1,6 +1,6 @@
 # richlira.dev
 
-Personal portfolio website for Rich Lira, AI Engineer.
+Personal portfolio website for Rich Lira, AI | Claude Ambassador.
 
 ## Tech Stack
 
@@ -50,7 +50,7 @@ This project is deployed on Vercel. Push to `main` triggers automatic deployment
 
 ## Author
 
-**Rich Lira** - AI Engineer
+**Rich Lira** - AI | Claude Ambassador
 
 - [LinkedIn](https://www.linkedin.com/in/ricardolira/)
 - [Instagram](https://www.instagram.com/richlira/)

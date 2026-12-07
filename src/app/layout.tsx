@@ -9,8 +9,8 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 config.autoAddCss = false;
 
 export const metadata: Metadata = {
-  title: 'Rich Lira, AI Engineer',
-  description: 'My name is Rich. I am an AI Engineer.',
+  title: 'Rich, AI | Claude Ambassador',
+  description: 'My name is Rich. AI | Claude Ambassador.',
   icons: {
     icon: [
       { url: '/favicon/favicon.ico', sizes: 'any' },
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
   openGraph: {
     url: 'https://www.richlira.dev',
     type: 'profile',
-    title: 'Rich Lira',
-    description: 'AI Engineer',
+    title: 'Rich',
+    description: 'AI | Claude Ambassador',
     images: [
       {
         url: 'https://richlira.dev/rich.jpg',
